@@ -1,10 +1,12 @@
-<h1>Teapot Rendering Competition 2026 Entry - Thyra Simons</h2>
+<h2>Teapot Rendering Competition 2026 Entry - Thyra Simons</h2>
 
 <h3>Static Image Entry 1:</h3>
 <div class="image">
   <img 
     src="media/finalrender.png" 
     alt="Final Static Render TRC 2026" 
+    class="preview-media"
+    onclick="const lb = document.getElementById('lightbox'); lb.querySelector('img').src = this.src; lb.querySelector('img').alt = this.alt; lb.showModal();"
     onerror="this.outerHTML='<div class=&quot;placeholder&quot;>[Static Image]</div>'"
   >
 </div>
@@ -13,6 +15,7 @@
 <div class="video">
   <video 
     src="media/finalanimation.mp4" 
+    class="preview-media"
     controls 
     loop 
     muted 
@@ -23,3 +26,8 @@
     Your browser does not support the video tag.
   </video>
 </div>
+
+<dialog id="lightbox" onclick="if (event.target === this) this.close()">
+  <button class="close-btn" onclick="this.parentElement.close()" aria-label="Close">&times;</button>
+  <img src="" alt="">
+</dialog>
