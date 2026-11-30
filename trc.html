@@ -2,28 +2,27 @@
 
 <h3>Static Image Entry 1:</h3>
 <div class="image">
-  <input type="checkbox" id="zoom-entry-1" class="zoom-toggle">
-  <label for="zoom-entry-1" class="zoom-label" title="Click to toggle fullscreen">
+  <a href="media/finalrender.png" target="_blank" title="Click to view full resolution">
     <img 
       src="media/finalrender.png" 
       alt="Final Static Render TRC 2026" 
-      class="preview-media"
-      onerror="this.outerHTML='<div class=&quot;placeholder&quot;>[Static Image]</div>'"
+      style="max-width: 500px; width: 100%; height: auto; border-radius: 6px; display: block;"
+      onerror="this.outerHTML='<div>[Static Image]</div>'"
     >
-  </label>
+  </a>
 </div>
 
 <h3>Video Animation Entry 1:</h3>
 <div class="video">
   <video 
     src="media/finalanimation.mp4" 
-    class="preview-media"
+    style="max-width: 500px; width: 100%; height: auto; border-radius: 6px; display: block;"
     controls 
     loop 
     muted 
     playsinline 
     aria-label="Final Animation Render TRC 2026"
-    onerror="this.outerHTML='<div class=&quot;placeholder&quot;>[Video Animation]</div>'"
+    onerror="this.outerHTML='<div>[Video Animation]</div>'"
   >
     Your browser does not support the video tag.
   </video>
