@@ -17,39 +17,53 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
-/* Fullscreen Lightbox */
-#lightbox {
-  border: none;
-  padding: 0;
-  background: transparent;
-  max-width: 92vw;
-  max-height: 92vh;
-  overflow: visible;
-}
+/* Hide the checkbox state controller */
+  .zoom-toggle {
+    display: none;
+  }
 
-#lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(4px);
-}
+  /* Thumbnail styling */
+  .preview-media {
+    max-width: 500px;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+  }
 
-#lightbox img {
-  max-width: 92vw;
-  max-height: 92vh;
-  width: auto;
-  height: auto;
-  display: block;
-  border-radius: 4px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-}
+  .zoom-label {
+    display: inline-block;
+    cursor: zoom-in;
+  }
 
-.close-btn {
-  position: fixed;
-  top: 16px;
-  right: 24px;
-  background: none;
-  border: none;
-  color: #fff;
-  font-size: 2.2rem;
-  cursor: pointer;
-  line-height: 1;
-}
+  .zoom-label .preview-media {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .zoom-label:hover .preview-media {
+    transform: scale(1.01);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Fullscreen overlay when checkbox is checked */
+  .zoom-toggle:checked + .zoom-label {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    cursor: zoom-out;
+  }
+
+  .zoom-toggle:checked + .zoom-label .preview-media {
+    max-width: 92vw;
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    transform: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  }
